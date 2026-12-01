@@ -1,0 +1,1888 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sweet Crumbs — The Art of Baking</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --cherry: #a9283d;
+  --red: #d84a52;
+  --butter: #f8d977;
+  --cream: #fff8ed;
+  --pink: #f5d9d6;
+  --brown: #39251f;
+  --muted: #806d64;
+  --white: #fffdf8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--brown);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+::selection {
+  background: var(--butter);
+  color: var(--cherry);
+}
+
+/* NAVIGATION */
+
+nav {
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--cream);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #eadfd3;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--cherry);
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--brown);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  font-weight: 700;
+  transition: color .3s;
+}
+
+.nav-links a:hover {
+  color: var(--red);
+}
+
+.nav-order {
+  background: var(--cherry);
+  color: white;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .3s;
+}
+
+.nav-order:hover {
+  background: var(--brown);
+  transform: translateY(-2px);
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: none;
+  font-size: 27px;
+  color: var(--cherry);
+}
+
+/* HERO */
+
+.hero {
+  padding: 65px 7% 85px;
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 45px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--cherry);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(52px, 6.2vw, 86px);
+  line-height: 1.04;
+  letter-spacing: -4px;
+  max-width: 650px;
+}
+
+.hero h1 em {
+  color: var(--cherry);
+  font-weight: 600;
+}
+
+.hero-description {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 420px;
+  margin: 25px 0 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.primary-btn {
+  display: inline-block;
+  padding: 16px 28px;
+  border-radius: 40px;
+  background: var(--cherry);
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  background: var(--brown);
+  transform: translateY(-4px);
+}
+
+.secondary-btn {
+  font-size: 13px;
+  font-weight: 800;
+  border-bottom: 2px solid var(--cherry);
+  padding-bottom: 5px;
+}
+
+.hero-image-wrap {
+  position: relative;
+  max-width: 530px;
+  margin-left: auto;
+  width: 100%;
+}
+
+.hero-image {
+  height: 490px;
+  border-radius: 48% 48% 20px 20px;
+  object-fit: cover;
+  box-shadow: 18px 18px 0 var(--butter);
+}
+
+.hero-sticker {
+  position: absolute;
+  top: 35px;
+  left: -45px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: var(--cherry);
+  color: white;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-style: italic;
+  transform: rotate(-12deg);
+  border: 5px solid var(--cream);
+  line-height: 1.2;
+}
+
+.hero-note {
+  position: absolute;
+  bottom: 30px;
+  right: -25px;
+  background: var(--butter);
+  padding: 15px 20px;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  transform: rotate(4deg);
+  box-shadow: 4px 5px 0 rgba(57,37,31,.1);
+}
+
+.hero-decoration {
+  position: absolute;
+  color: var(--red);
+  font-size: 70px;
+  opacity: .2;
+  right: 44%;
+  bottom: 20px;
+}
+
+/* MARQUEE */
+
+.marquee {
+  background: var(--cherry);
+  color: var(--cream);
+  overflow: hidden;
+  padding: 17px 0;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-flex;
+  gap: 35px;
+  animation: marquee 24s linear infinite;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-style: italic;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* SECTION COMMON */
+
+.section {
+  padding: 100px 7%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 12px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(37px, 4vw, 55px);
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 13px;
+}
+
+/* ABOUT */
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 90px;
+  align-items: center;
+  background: var(--pink);
+}
+
+.about-image-wrap {
+  position: relative;
+}
+
+.about-image {
+  height: 460px;
+  border-radius: 12px 100px 12px 12px;
+}
+
+.about-tag {
+  position: absolute;
+  right: -30px;
+  bottom: 35px;
+  background: var(--butter);
+  padding: 20px;
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  transform: rotate(10deg);
+}
+
+.about-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 4vw, 54px);
+  line-height: 1.15;
+  margin-bottom: 23px;
+}
+
+.about-content h2 em {
+  color: var(--cherry);
+}
+
+.about-content p {
+  font-size: 14px;
+  line-height: 2;
+  color: var(--muted);
+  margin-bottom: 17px;
+}
+
+.about-signature {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--cherry);
+  font-size: 23px;
+  margin-top: 28px;
+}
+
+/* MENU */
+
+.menu-section {
+  background: var(--cream);
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid #dfcfc0;
+  border-radius: 30px;
+  padding: 10px 22px;
+  color: var(--brown);
+  font-size: 12px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--cherry);
+  color: white;
+  border-color: var(--cherry);
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.product {
+  background: var(--white);
+  padding: 12px;
+  border-radius: 12px;
+  transition: .35s;
+  border: 1px solid #eee3d8;
+}
+
+.product:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 35px rgba(57,37,31,.09);
+}
+
+.product-image-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.product img {
+  height: 260px;
+  transition: transform .5s;
+}
+
+.product:hover img {
+  transform: scale(1.06);
+}
+
+.product-label {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--butter);
+  color: var(--brown);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 7px 12px;
+  border-radius: 20px;
+}
+
+.product-info {
+  padding: 19px 10px 14px;
+}
+
+.product-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  margin-bottom: 7px;
+}
+
+.product-info p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  min-height: 42px;
+}
+
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.price {
+  color: var(--cherry);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.order-link {
+  font-size: 11px;
+  font-weight: 800;
+  border-bottom: 1px solid var(--cherry);
+}
+
+.product.hide {
+  display: none;
+}
+
+/* SPECIAL FEATURE */
+
+.special {
+  background: var(--butter);
+  padding: 85px 7%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.special-image {
+  height: 420px;
+  border-radius: 50% 50% 12px 12px;
+  object-fit: cover;
+}
+
+.special-content .eyebrow {
+  color: var(--cherry);
+}
+
+.special-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 5vw, 62px);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.special-content p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #665344;
+  margin-bottom: 27px;
+}
+
+.special-badge {
+  display: inline-block;
+  background: var(--cherry);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+/* WHY US */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.feature {
+  padding: 30px 15px;
+  border-right: 1px solid #e9dcd0;
+}
+
+.feature:last-child {
+  border-right: 0;
+}
+
+.feature-icon {
+  font-size: 34px;
+  margin-bottom: 17px;
+}
+
+.feature h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.feature p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* GALLERY */
+
+.gallery-section {
+  background: var(--pink);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  grid-template-rows: 210px 210px;
+  gap: 15px;
+}
+
+.gallery img {
+  height: 100%;
+  border-radius: 10px;
+  transition: .4s;
+}
+
+.gallery img:hover {
+  transform: scale(.98);
+  filter: saturate(1.15);
+}
+
+.gallery img:first-child {
+  grid-row: span 2;
+}
+
+/* REVIEWS */
+
+.reviews {
+  background: var(--cream);
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.review {
+  background: var(--white);
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid #eadfd3;
+}
+
+.stars {
+  color: #d99a32;
+  letter-spacing: 3px;
+  margin-bottom: 17px;
+}
+
+.review p {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  line-height: 1.6;
+  font-style: italic;
+  margin-bottom: 25px;
+}
+
+.review b {
+  font-size: 12px;
+}
+
+.review span {
+  color: var(--muted);
+  font-size: 11px;
+  display: block;
+  margin-top: 5px;
+}
+
+/* CONTACT */
+
+.contact {
+  background: var(--cherry);
+  color: white;
+  padding: 90px 7%;
+}
+
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.contact h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 5vw, 65px);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.contact-description {
+  color: #f4d6d2;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 400px;
+}
+
+.contact-details {
+  display: grid;
+  gap: 24px;
+}
+
+.contact-item {
+  border-bottom: 1px solid rgba(255,255,255,.3);
+  padding-bottom: 18px;
+}
+
+.contact-item small {
+  color: #f4d6d2;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.contact-item p {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.contact .primary-btn {
+  background: var(--butter);
+  color: var(--brown);
+  margin-top: 28px;
+}
+
+.contact .primary-btn:hover {
+  background: white;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--brown);
+  color: var(--cream);
+  padding: 45px 7% 25px;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-bottom: 30px;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  color: var(--butter);
+}
+
+.footer-top p {
+  color: #d1bcb0;
+  font-size: 12px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 23px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  font-size: 12px;
+  color: #e5d8ce;
+}
+
+.footer-bottom {
+  border-top: 1px solid #654c41;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: #bba79c;
+  font-size: 11px;
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 200;
+  width: 58px;
+  height: 58px;
+  background: #25d366;
+  color: white;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 26px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.2);
+  transition: .3s;
+}
+
+.whatsapp:hover {
+  transform: scale(1.12);
+}
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:900px) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+
+  .hero-image {
+    height: 390px;
+  }
+
+  .about {
+    gap: 45px;
+  }
+
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .review-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width:640px) {
+  nav {
+    height: 68px;
+    padding: 0 5%;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    width: 100%;
+    background: var(--cream);
+    padding: 25px;
+    flex-direction: column;
+    gap: 22px;
+    border-bottom: 1px solid #eadfd3;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-order {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 65px 6% 65px;
+    gap: 55px;
+  }
+
+  .hero h1 {
+    font-size: 56px;
+    letter-spacing: -2px;
+  }
+
+  .hero-image-wrap {
+    max-width: 90%;
+    margin: auto;
+  }
+
+  .hero-image {
+    height: 360px;
+  }
+
+  .hero-sticker {
+    left: -20px;
+    width: 90px;
+    height: 90px;
+    font-size: 13px;
+  }
+
+  .hero-note {
+    right: -15px;
+    bottom: 20px;
+    font-size: 14px;
+  }
+
+  .hero-decoration {
+    display: none;
+  }
+
+  .section {
+    padding: 75px 6%;
+  }
+
+  .about,
+  .special,
+  .contact-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-image {
+    height: 330px;
+  }
+
+  .about-tag {
+    right: -10px;
+    width: 95px;
+    height: 95px;
+    font-size: 12px;
+  }
+
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  .product img {
+    height: 280px;
+  }
+
+  .special {
+    padding: 70px 6%;
+  }
+
+  .special-image {
+    height: 310px;
+  }
+
+  .features {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .feature {
+    border-right: 0;
+    border-bottom: 1px solid #e9dcd0;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 220px 160px 160px;
+  }
+
+  .gallery img:first-child {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact {
+    padding: 70px 6%;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav>
+<a class="logo" href="#home">sweet<span>crumbs.</span></a>
+<button aria-label="Toggle navigation" class="menu-toggle" id="menuToggle">☰</button>
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">Our Story</a></li>
+<li><a href="#menu">The Menu</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#contact">Visit Us</a></li>
+</ul>
+<a class="nav-order" href="#menu">ORDER SWEETNESS ↗</a>
+</nav>
+<!-- HERO -->
+<header class="hero" id="home">
+<div class="hero-content">
+<span class="eyebrow">✳ A little bakery with a big heart</span>
+<h1>
+      Life is short.<br/>
+      Eat the <em>cake.</em>
+</h1>
+<p class="hero-description">
+      Tiny moments, big flavours and desserts made with
+      a whole lot of love. Welcome to your new favourite
+      corner of sweetness.
+    </p>
+<div class="hero-buttons">
+<a class="primary-btn" href="#menu">Discover our menu ↗</a>
+<a class="secondary-btn" href="#about">Our little story →</a>
+</div>
+</div>
+<div class="hero-image-wrap">
+<img alt="Beautiful chocolate celebration cake" class="hero-image" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1000&amp;q=85"/>
+<div class="hero-sticker">Baked<br/>with love ♡</div>
+<div class="hero-note">Happiness, served fresh!</div>
+</div>
+<div class="hero-decoration">✳</div>
+</header>
+<!-- MOVING TEXT -->
+<div class="marquee">
+<div class="marquee-track">
+<span>♡ BAKED WITH LOVE</span>
+<span>✳ FRESH EVERY MORNING</span>
+<span>♡ MADE TO MAKE YOU SMILE</span>
+<span>✳ A LITTLE SLICE OF HAPPINESS</span>
+<span>♡ BAKED WITH LOVE</span>
+<span>✳ FRESH EVERY MORNING</span>
+<span>♡ MADE TO MAKE YOU SMILE</span>
+<span>✳ A LITTLE SLICE OF HAPPINESS</span>
+</div>
+</div>
+<!-- ABOUT -->
+<section class="section about" id="about">
+<div class="about-image-wrap reveal">
+<img alt="Freshly baked pastries" class="about-image" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=900&amp;q=85"/>
+<div class="about-tag">Small batches.<br/>Big love. ♡</div>
+</div>
+<div class="about-content reveal">
+<span class="eyebrow">✳ More than just a bakery</span>
+<h2>
+      A little flour,<br/>
+      a little magic,<br/>
+<em>a lot of love.</em>
+</h2>
+<p>
+      Sweet Crumbs began with a simple dream:
+      to make ordinary days feel a little more special.
+      What started as a love for baking turned into a
+      happy little place filled with the smell of warm
+      cakes, fresh cookies and beautiful memories.
+    </p>
+<p>
+      Every treat is thoughtfully prepared with quality
+      ingredients, attention to detail and a generous
+      sprinkle of happiness.
+    </p>
+<div class="about-signature">Made with love, always ♡</div>
+</div>
+</section>
+<!-- MENU -->
+<section class="section menu-section" id="menu">
+<div class="section-heading reveal">
+<span class="eyebrow">✳ The good stuff</span>
+<h2>Made to be <em>craved.</em></h2>
+<p>Little bites of happiness, freshly made for you.</p>
+</div>
+<div class="filters reveal">
+<button class="filter-btn active" data-filter="all">Everything</button>
+<button class="filter-btn" data-filter="cakes">Cakes</button>
+<button class="filter-btn" data-filter="pastries">Pastries</button>
+<button class="filter-btn" data-filter="cookies">Cookies</button>
+</div>
+<div class="products">
+<article class="product reveal" data-category="cakes">
+<div class="product-image-wrap">
+<img alt="Chocolate cake" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700&amp;q=85"/>
+<span class="product-label">BESTSELLER ✦</span>
+</div>
+<div class="product-info">
+<h3>Midnight Chocolate</h3>
+<p>Rich chocolate layers, silky ganache and pure indulgence.</p>
+<div class="product-bottom">
+<span class="price">₹599</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cakes">
+<div class="product-image-wrap">
+<img alt="Strawberry cake" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=700&amp;q=85"/>
+<span class="product-label">CUSTOM FAVOURITE</span>
+</div>
+<div class="product-info">
+<h3>Berry Blush</h3>
+<p>Soft vanilla sponge with fresh strawberries and cream.</p>
+<div class="product-bottom">
+<span class="price">₹699</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="pastries">
+<div class="product-image-wrap">
+<img alt="Croissants" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700&amp;q=85"/>
+<span class="product-label">FRESH DAILY</span>
+</div>
+<div class="product-info">
+<h3>Butter Cloud</h3>
+<p>Flaky, golden, buttery pastry with a delicate crunch.</p>
+<div class="product-bottom">
+<span class="price">₹120</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="pastries">
+<div class="product-image-wrap">
+<img alt="Cupcakes" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=700&amp;q=85"/>
+<span class="product-label">CUTE &amp; DELICIOUS</span>
+</div>
+<div class="product-info">
+<h3>Dreamy Cupcakes</h3>
+<p>Fluffy little cupcakes topped with dreamy frosting.</p>
+<div class="product-bottom">
+<span class="price">₹90</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cookies">
+<div class="product-image-wrap">
+<img alt="Golden chocolate chip cookies" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://www.sprinklesandsprouts.com/wp-content/uploads/2022/08/Subway-Style-Choc-Chip-Cookies-SQ.jpg"/>
+<span class="product-label">COOKIE LOVE</span>
+</div>
+<div class="product-info">
+<h3>Choco Chunkies</h3>
+<p>Soft-centred cookies packed with chocolate chunks.</p>
+<div class="product-bottom">
+<span class="price">₹80</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cakes">
+<div class="product-image-wrap">
+<img alt="Birthday cake" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=700&amp;q=85"/>
+<span class="product-label">MADE FOR YOU</span>
+</div>
+<div class="product-info">
+<h3>Celebration Special</h3>
+<p>Personalised cakes for birthdays and beautiful moments.</p>
+<div class="product-bottom">
+<span class="price">₹899</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cakes">
+<div class="product-image-wrap">
+<img alt="Velvet Romance" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1586788680434-30d324b2d46f?w=700&amp;q=85"/>
+<span class="product-label">CUSTOM FAVOURITE</span>
+</div>
+<div class="product-info">
+<h3>Velvet Romance</h3>
+<p>Soft red velvet sponge layered with smooth cream cheese frosting.</p>
+<div class="product-bottom">
+<span class="price">₹649</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cakes">
+<div class="product-image-wrap">
+<img alt="Vanilla buttercream cake slice with pale sponge layers" decoding="async" loading="eager" src="https://gauricake.in/images/vanilla_butter_dream.png"/>
+<span class="product-label">CLASSIC PICK</span>
+</div>
+<div class="product-info">
+<h3>Vanilla Dream</h3>
+<p>Light vanilla sponge finished with delicate whipped cream.</p>
+<div class="product-bottom">
+<span class="price">₹549</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cakes">
+<div class="product-image-wrap">
+<img alt="Lemon Sunshine" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1771382999810-a91a0890cb07?auto=format&amp;fit=crop&amp;fm=jpg&amp;ixlib=rb-4.1.0&amp;q=85&amp;w=900"/>
+<span class="product-label">CITRUS LOVE</span>
+</div>
+<div class="product-info">
+<h3>Lemon Sunshine</h3>
+<p>Bright lemon cake with a soft citrus buttercream finish.</p>
+<div class="product-bottom">
+<span class="price">₹579</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cakes">
+<div class="product-image-wrap">
+<img alt="Black Forest Bliss" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=700&amp;q=85"/>
+<span class="product-label">ALL-TIME FAVOURITE</span>
+</div>
+<div class="product-info">
+<h3>Black Forest Bliss</h3>
+<p>Chocolate sponge, whipped cream and sweet cherry layers.</p>
+<div class="product-bottom">
+<span class="price">₹699</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cakes">
+<div class="product-image-wrap">
+<img alt="Caramel Crunch" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1542826438-bd32f43d626f?w=700&amp;q=85"/>
+<span class="product-label">CARAMEL MAGIC</span>
+</div>
+<div class="product-info">
+<h3>Caramel Crunch</h3>
+<p>Vanilla layers with silky caramel and a crunchy praline finish.</p>
+<div class="product-bottom">
+<span class="price">₹729</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cakes">
+<div class="product-image-wrap">
+<img alt="Pistachio cake slice with green sponge, cream layers and chopped pistachios" decoding="async" loading="eager" src="https://habibbakery.ae/cdn/shop/files/96A.png?v=1726158973&amp;width=480"/>
+<span class="product-label">SIGNATURE</span>
+</div>
+<div class="product-info">
+<h3>Pistachio Pearl</h3>
+<p>A delicate nutty cake with creamy pistachio frosting.</p>
+<div class="product-bottom">
+<span class="price">₹799</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cakes">
+<div class="product-image-wrap">
+<img alt="Mango cream cake with fresh mango pieces" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://chocolaparis.qa/cdn/shop/files/MotherDays16C.jpg?v=1747906561"/>
+<span class="product-label">SEASONAL PICK</span>
+</div>
+<div class="product-info">
+<h3>Mango Melody</h3>
+<p>Soft sponge layered with mango cream and fruity goodness.</p>
+<div class="product-bottom">
+<span class="price">₹679</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cakes">
+<div class="product-image-wrap">
+<img alt="Coffee Cloud" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/recipe_pics_v2/medium/coffee_chocolate_layer_cake_with_mocha_mascarpone_frosting.jpg"/>
+<span class="product-label">COFFEE LOVER</span>
+</div>
+<div class="product-info">
+<h3>Coffee Cloud</h3>
+<p>Coffee-infused layers with a smooth mocha cream.</p>
+<div class="product-bottom">
+<span class="price">₹699</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cakes">
+<div class="product-image-wrap">
+<img alt="Chocolate Oreo cake slice with cookie cream and Oreo biscuits" decoding="async" loading="eager" src="https://cookaifood.com/bundles/project/images/recipes/4048_1_1718736186.png"/>
+<span class="product-label">KIDS' FAVOURITE</span>
+</div>
+<div class="product-info">
+<h3>Oreo Overload</h3>
+<p>Chocolate cake layered with cookies-and-cream frosting.</p>
+<div class="product-bottom">
+<span class="price">₹749</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cakes">
+<div class="product-image-wrap">
+<img alt="Pineapple pastry slice with pineapple filling, white frosting and cherry" decoding="async" loading="eager" src="https://doughandcream.com/cdn/shop/files/PineapplePastry_1200x630.jpg?v=1732738690"/>
+<span class="product-label">LIGHT &amp; FRESH</span>
+</div>
+<div class="product-info">
+<h3>Pineapple Party</h3>
+<p>Classic pineapple cake with light cream and juicy fruit.</p>
+<div class="product-bottom">
+<span class="price">₹599</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cakes">
+<div class="product-image-wrap">
+<img alt="Chocolate hazelnut cake slice topped with chopped hazelnuts" decoding="async" loading="eager" src="https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/chocolate_hazelnut_cake.jpg"/>
+<span class="product-label">RICH &amp; CREAMY</span>
+</div>
+<div class="product-info">
+<h3>Hazelnut Heaven</h3>
+<p>Rich chocolate sponge with a smooth hazelnut filling.</p>
+<div class="product-bottom">
+<span class="price">₹799</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cakes">
+<div class="product-image-wrap">
+<img alt="Blueberry Cheesecake" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=700&amp;q=85"/>
+<span class="product-label">CHEESECAKE LOVE</span>
+</div>
+<div class="product-info">
+<h3>Blueberry Cheesecake</h3>
+<p>Creamy baked cheesecake topped with blueberry compote.</p>
+<div class="product-bottom">
+<span class="price">₹699</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="pastries">
+<div class="product-image-wrap">
+<img alt="Almond Croissant" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700&amp;q=85"/>
+<span class="product-label">FRESH DAILY</span>
+</div>
+<div class="product-info">
+<h3>Almond Croissant</h3>
+<p>Flaky pastry filled with almond cream and toasted almonds.</p>
+<div class="product-bottom">
+<span class="price">₹150</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="pastries">
+<div class="product-image-wrap">
+<img alt="French chocolate éclairs with glossy chocolate glaze" decoding="async" loading="eager" src="https://tzgmgztvdcwfbqivozai.supabase.co/storage/v1/object/public/blog-images/f0cf6fd7-a6e6-4571-90af-dd4e3df49729/767294b5-d156-4c5c-865c-da7b40227cb0.jpeg"/>
+<span class="product-label">CHOCOLATE HIT</span>
+</div>
+<div class="product-info">
+<h3>Chocolate Éclair</h3>
+<p>Choux pastry filled with cream and topped with chocolate.</p>
+<div class="product-bottom">
+<span class="price">₹110</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="pastries">
+<div class="product-image-wrap">
+<img alt="Strawberry cheese Danish with fresh strawberries and vanilla glaze" decoding="async" loading="eager" src="https://www.momontimeout.com/wp-content/uploads/2025/02/strawberry-cheese-danish.jpg"/>
+<span class="product-label">FRUITY FAVOURITE</span>
+</div>
+<div class="product-info">
+<h3>Strawberry Danish</h3>
+<p>Buttery layers with a sweet strawberry centre.</p>
+<div class="product-bottom">
+<span class="price">₹130</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="pastries">
+<div class="product-image-wrap">
+<img alt="Cinnamon Roll" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=700&amp;q=85"/>
+<span class="product-label">WARM &amp; FRESH</span>
+</div>
+<div class="product-info">
+<h3>Cinnamon Roll</h3>
+<p>Soft swirls of cinnamon sugar finished with vanilla glaze.</p>
+<div class="product-bottom">
+<span class="price">₹120</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="pastries">
+<div class="product-image-wrap">
+<img alt="Lemon Tartlet" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://www.alicerecipe.com/wp-content/uploads/2025/02/Easter-Lemon-Curd-Tartlets.jpg"/>
+<span class="product-label">ZESTY PICK</span>
+</div>
+<div class="product-info">
+<h3>Lemon Tartlet</h3>
+<p>Buttery tart shell filled with smooth lemon curd.</p>
+<div class="product-bottom">
+<span class="price">₹140</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="pastries">
+<div class="product-image-wrap">
+<img alt="Chocolate Brownie" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=700&amp;q=85"/>
+<span class="product-label">FUDGY GOODNESS</span>
+</div>
+<div class="product-info">
+<h3>Chocolate Brownie</h3>
+<p>Dense, fudgy chocolate brownie with a crackly top.</p>
+<div class="product-bottom">
+<span class="price">₹100</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="pastries">
+<div class="product-image-wrap">
+<img alt="Blueberry Muffin" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=700&amp;q=85"/>
+<span class="product-label">BAKED DAILY</span>
+</div>
+<div class="product-info">
+<h3>Blueberry Muffin</h3>
+<p>Soft muffin bursting with blueberries in every bite.</p>
+<div class="product-bottom">
+<span class="price">₹95</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="pastries">
+<div class="product-image-wrap">
+<img alt="Vanilla Cupcake" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=700&amp;q=85"/>
+<span class="product-label">LITTLE TREAT</span>
+</div>
+<div class="product-info">
+<h3>Vanilla Cupcake</h3>
+<p>Fluffy vanilla cupcake topped with a swirl of frosting.</p>
+<div class="product-bottom">
+<span class="price">₹90</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="pastries">
+<div class="product-image-wrap">
+<img alt="Chocolate Danish" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700&amp;q=85"/>
+<span class="product-label">BAKERY CLASSIC</span>
+</div>
+<div class="product-info">
+<h3>Chocolate Danish</h3>
+<p>Golden pastry with a rich chocolate filling.</p>
+<div class="product-bottom">
+<span class="price">₹135</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="pastries">
+<div class="product-image-wrap">
+<img alt="Apple Crumble Slice" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1767065584578-19a28c672512?auto=format&amp;fit=crop&amp;fm=jpg&amp;ixlib=rb-4.1.0&amp;q=85&amp;w=900"/>
+<span class="product-label">COMFORT BITE</span>
+</div>
+<div class="product-info">
+<h3>Apple Crumble Slice</h3>
+<p>Tender apple filling beneath a buttery crumble topping.</p>
+<div class="product-bottom">
+<span class="price">₹125</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="pastries">
+<div class="product-image-wrap">
+<img alt="Mini Fruit Tart" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700&amp;q=85"/>
+<span class="product-label">FRUITFUL JOY</span>
+</div>
+<div class="product-info">
+<h3>Mini Fruit Tart</h3>
+<p>Crisp pastry filled with custard and fresh seasonal fruit.</p>
+<div class="product-bottom">
+<span class="price">₹145</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="pastries">
+<div class="product-image-wrap">
+<img alt="Coconut Macaroon" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1558326567-98ae2405596b?w=700&amp;q=85"/>
+<span class="product-label">COCONUT LOVE</span>
+</div>
+<div class="product-info">
+<h3>Coconut Macaroon</h3>
+<p>Chewy coconut bites with a delicate golden finish.</p>
+<div class="product-bottom">
+<span class="price">₹80</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cookies">
+<div class="product-image-wrap">
+<img alt="Double chocolate cookies with chocolate chips" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://www.homemadecreations.in/assets/images/web-img/products/063.webp"/>
+<span class="product-label">CHOCOLATE LOVER</span>
+</div>
+<div class="product-info">
+<h3>Double Chocolate Cookie</h3>
+<p>A soft chocolate cookie loaded with chocolate chips.</p>
+<div class="product-bottom">
+<span class="price">₹85</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cookies">
+<div class="product-image-wrap">
+<img alt="Classic butter shortbread cookies" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://savouryflavor.com/assets/images/1765058895173-kss0flc5.webp"/>
+<span class="product-label">TEA-TIME FAVOURITE</span>
+</div>
+<div class="product-info">
+<h3>Butter Shortbread</h3>
+<p>Crumbly, buttery shortbread made for a cosy tea break.</p>
+<div class="product-bottom">
+<span class="price">₹70</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cookies">
+<div class="product-image-wrap">
+<img alt="Oatmeal raisin cookies" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/subway_oatmeal_raisin_cookies.jpg"/>
+<span class="product-label">HOMESTYLE</span>
+</div>
+<div class="product-info">
+<h3>Oatmeal Raisin</h3>
+<p>Chewy oats and sweet raisins in a homestyle cookie.</p>
+<div class="product-bottom">
+<span class="price">₹75</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cookies">
+<div class="product-image-wrap">
+<img alt="Peanut butter cookies with fork marks" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://cdn.bakedbree.com/uploads/2025/05/a-peanut_butter_cookies-feature-1-500x500.jpeg"/>
+<span class="product-label">NUTTY &amp; NICE</span>
+</div>
+<div class="product-info">
+<h3>Peanut Butter Cookie</h3>
+<p>Rich peanut butter flavour with a soft, chewy centre.</p>
+<div class="product-bottom">
+<span class="price">₹80</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cookies">
+<div class="product-image-wrap">
+<img alt="Red velvet cookies with white chocolate chips" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://moversandbakers.co.uk/wp-content/uploads/2025/01/Red-Velvet-Cookies_2816.jpg"/>
+<span class="product-label">PRETTY &amp; TASTY</span>
+</div>
+<div class="product-info">
+<h3>Red Velvet Cookie</h3>
+<p>A soft red velvet cookie with creamy white chocolate chips.</p>
+<div class="product-bottom">
+<span class="price">₹90</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cookies">
+<div class="product-image-wrap">
+<img alt="White chocolate macadamia cookies" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://s3.us-east-2.amazonaws.com/pfimg1/013/4a/eb/4aeb7f5d96d7b70cd80af2acd0a8ebcc_1280m.jpg"/>
+<span class="product-label">PREMIUM PICK</span>
+</div>
+<div class="product-info">
+<h3>White Chocolate Macadamia</h3>
+<p>Golden cookie with creamy white chocolate and macadamia.</p>
+<div class="product-bottom">
+<span class="price">₹110</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cookies">
+<div class="product-image-wrap">
+<img alt="Salted caramel cookies" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://belappetit.com/assets/images/1738248294726-cxvjapdn.webp"/>
+<span class="product-label">SWEET &amp; SALTY</span>
+</div>
+<div class="product-info">
+<h3>Salted Caramel Cookie</h3>
+<p>Chewy cookie with sweet caramel and a hint of sea salt.</p>
+<div class="product-bottom">
+<span class="price">₹95</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cookies">
+<div class="product-image-wrap">
+<img alt="Ginger snap cookies" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://irepo.primecp.com/2026/02/609215/1771371053_453232jfif_Large600_ID-5962427.jpg?v=5962427"/>
+<span class="product-label">SPICED CLASSIC</span>
+</div>
+<div class="product-info">
+<h3>Ginger Snap</h3>
+<p>Crisp spiced cookie with a warm ginger kick.</p>
+<div class="product-bottom">
+<span class="price">₹65</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cookies">
+<div class="product-image-wrap">
+<img alt="Vanilla funfetti cookies with rainbow sprinkles" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://iamcooker.com/assets/images/1759083133674-okuunoir.jpg"/>
+<span class="product-label">PARTY FAVOURITE</span>
+</div>
+<div class="product-info">
+<h3>Funfetti Cookie</h3>
+<p>A cheerful vanilla cookie dotted with colourful sprinkles.</p>
+<div class="product-bottom">
+<span class="price">₹85</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cookies">
+<div class="product-image-wrap">
+<img alt="Almond biscotti with espresso" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://truedelicious.com/cdn/shop/articles/true-delicous-biscotti-and-coffee_91858d39-91b9-4ea1-9f4b-b98055c34b0b.jpg?height=1000&amp;v=1779055224&amp;width=1000"/>
+<span class="product-label">COFFEE COMPANION</span>
+</div>
+<div class="product-info">
+<h3>Almond Biscotti</h3>
+<p>Crunchy almond biscuits perfect alongside your coffee.</p>
+<div class="product-bottom">
+<span class="price">₹90</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cookies">
+<div class="product-image-wrap">
+<img alt="Coconut crunch cookies" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://images.squarespace-cdn.com/content/v1/5d3a4c1ae616af0001b2aa15/1595272685765-L9TEY7QJMJ5R1DHGA6ZI/coconutcookie-3.jpg?format=900w"/>
+<span class="product-label">COCONUT CRUNCH</span>
+</div>
+<div class="product-info">
+<h3>Coconut Cookie</h3>
+<p>Golden coconut cookies with a delicate crisp bite.</p>
+<div class="product-bottom">
+<span class="price">₹75</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+<article class="product reveal" data-category="cookies">
+<div class="product-image-wrap">
+<img alt="Triple chocolate chip cookies" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://images.getrecipekit.com/20251215104905-triple-20chocolate-20cookie-20recipe-20uk.png?aspect_ratio=1%3A1&amp;quality=90"/>
+<span class="product-label">TRIPLE THE JOY</span>
+</div>
+<div class="product-info">
+<h3>Triple Chip Cookie</h3>
+<p>A generous mix of dark, milk and white chocolate chips.</p>
+<div class="product-bottom">
+<span class="price">₹100</span>
+<a class="order-link" href="#contact">Order now ↗</a>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- SPECIAL COLLECTION -->
+<section class="special">
+<div class="reveal">
+<img alt="Elegant special occasion cake" class="special-image" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=900&amp;q=85"/>
+</div>
+<div class="special-content reveal">
+<span class="special-badge">✦ OUR SIGNATURE EXPERIENCE</span>
+<span class="eyebrow">Something extra special</span>
+<h2>Because every celebration deserves a cake.</h2>
+<p>
+      Big birthdays, little surprises, anniversaries
+      or just because it's Tuesday. Tell us your dream
+      cake and we'll make something worth remembering.
+      Choose your flavours, colours and decorations.
+    </p>
+<a class="primary-btn" href="#contact">Create your dream cake ↗</a>
+</div>
+</section>
+<!-- WHY SWEET CRUMBS -->
+<section class="section">
+<div class="section-heading reveal">
+<span class="eyebrow">✳ The sweet difference</span>
+<h2>Good things, <em>guaranteed.</em></h2>
+<p>It's the little things that make every bite special.</p>
+</div>
+<div class="features">
+<div class="feature reveal">
+<div class="feature-icon">🥐</div>
+<h3>Freshly Baked</h3>
+<p>Made fresh in small batches for the best taste.</p>
+</div>
+<div class="feature reveal">
+<div class="feature-icon">🍓</div>
+<h3>Quality Ingredients</h3>
+<p>Thoughtfully selected ingredients in every recipe.</p>
+</div>
+<div class="feature reveal">
+<div class="feature-icon">🎂</div>
+<h3>Made with Care</h3>
+<p>Every creation gets our time, care and attention.</p>
+</div>
+<div class="feature reveal">
+<div class="feature-icon">💌</div>
+<h3>Made for You</h3>
+<p>Personalised treats for your special moments.</p>
+</div>
+</div>
+</section>
+<!-- GALLERY -->
+<section class="section gallery-section" id="gallery">
+<div class="section-heading reveal">
+<span class="eyebrow">✳ A little visual sweetness</span>
+<h2>Love at first <em>bite.</em></h2>
+<p>Fresh from our kitchen to your happy place.</p>
+</div>
+<div class="gallery reveal">
+<img alt="Cupcakes" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=800&amp;q=85"/>
+<img alt="Cookies" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=700&amp;q=85"/>
+<img alt="Pastries" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700&amp;q=85"/>
+<img alt="Fruit cake" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=700&amp;q=85"/>
+<img alt="Celebration cake" decoding="async" loading="eager" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=700&amp;q=85"/>
+</div>
+</section>
+<!-- CUSTOMER REVIEWS -->
+<section class="section reviews" id="reviews">
+<div class="section-heading reveal">
+<span class="eyebrow">✳ Sweet words from sweet people</span>
+<h2>Don't just take <em>our word.</em></h2>
+<p>Here's what our happy customers have to say.</p>
+</div>
+<div class="review-grid">
+<div class="review reveal">
+<div class="stars">★★★★★</div>
+<p>"The chocolate cake is honestly a dream. Every bite feels like a celebration!"</p>
+<b>Happy Customer</b>
+<span>Chocolate cake lover</span>
+</div>
+<div class="review reveal">
+<div class="stars">★★★★★</div>
+<p>"Beautiful cakes, lovely presentation and such a thoughtful experience."</p>
+<b>Happy Customer</b>
+<span>Birthday celebration</span>
+</div>
+<div class="review reveal">
+<div class="stars">★★★★★</div>
+<p>"Their cookies are dangerously good. You can't stop at just one!"</p>
+<b>Happy Customer</b>
+<span>Cookie enthusiast</span>
+</div>
+</div>
+</section>
+<!-- CONTACT -->
+<section class="contact" id="contact">
+<div class="contact-inner">
+<div class="reveal">
+<span class="eyebrow" style="color:var(--butter)">✳ Come say hello</span>
+<h2>Let's make life a little sweeter.</h2>
+<p class="contact-description">
+        Got a celebration coming up? Craving something
+        delicious? We'd love to bake something special
+        just for you.
+      </p>
+<a class="primary-btn" href="https://wa.me/919000000000?text=Hi%20Sweet%20Crumbs!%20I%20would%20like%20to%20place%20an%20order." rel="noopener" target="_blank">
+        Let's chat on WhatsApp ↗
+      </a>
+</div>
+<div class="contact-details reveal">
+<div class="contact-item">
+<small>Find our little bakery</small>
+<p>Hyderabad, Telangana, India</p>
+</div>
+<div class="contact-item">
+<small>Say hello</small>
+<p>Replace with your business phone number</p>
+</div>
+<div class="contact-item">
+<small>Our bakery hours</small>
+<p>Monday – Sunday · 9:00 AM – 9:00 PM</p>
+</div>
+<div class="contact-item">
+<small>Follow our sweetness</small>
+<p>Instagram · @sweetcrumbs</p>
+</div>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer>
+<div class="footer-top">
+<div>
+<div class="footer-logo">sweetcrumbs. ♡</div>
+<p>A little happiness, freshly baked every day.</p>
+</div>
+<div class="footer-links">
+<a href="#home">Home</a>
+<a href="#about">Our Story</a>
+<a href="#menu">Menu</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 Sweet Crumbs. All rights reserved.</p>
+<p>Crafted with ♡ and a little extra sugar.</p>
+</div>
+</footer>
+<!-- WHATSAPP FLOATING BUTTON -->
+<a aria-label="Chat with us on WhatsApp" class="whatsapp" href="https://wa.me/919000000000?text=Hi%20Sweet%20Crumbs!" rel="noopener" target="_blank">
+  ☎
+</a>
+<script>
+
+// MOBILE NAVIGATION
+
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  menuToggle.textContent =
+    navLinks.classList.contains('open') ? '✕' : '☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.textContent = '☰';
+  });
+});
+
+// MENU FILTER
+
+const filterButtons = document.querySelectorAll('.filter-btn');
+const products = document.querySelectorAll('.product');
+
+filterButtons.forEach(button => {
+  button.addEventListener('click', () => {
+
+    filterButtons.forEach(btn => btn.classList.remove('active'));
+    button.classList.add('active');
+
+    const category = button.dataset.filter;
+
+    products.forEach(product => {
+      const matches =
+        category === 'all' ||
+        product.dataset.category === category;
+
+      product.classList.toggle('hide', !matches);
+    });
+
+  });
+});
+
+// SCROLL REVEAL ANIMATION
+
+const observer = new IntersectionObserver((entries) => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+
+  });
+
+}, {
+  threshold: 0.12
+});
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+
+</script>
+</body>
+</html>
